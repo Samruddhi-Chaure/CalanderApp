@@ -1,0 +1,73 @@
+<mvc:View
+    controllerName="calanderapp.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+        <Page title="{i18n>title}" id="page0" backgroundDesign="Transparent">
+            <headerContent>
+                <SearchField xmlns="sap.m" placeholder="Search for ..." id="field0"/>
+            </headerContent>
+
+            <SegmentedButton xmlns="sap.m" id="segmentedButton">
+                <items>
+                    <SegmentedButtonItem text="Calendar" key="one" id="item1"  icon="sap-icon://calendar" press="onPressCalendar"/>
+                    <SegmentedButtonItem text="Items" key="two" id="item2"  icon="sap-icon://activity-items" press="onPressItems"/>
+                </items>
+            </SegmentedButton>
+
+            <sap.ui.unified:Calendar xmlns:sap.ui.unified="sap.ui.unified" id="calendar1"  width="100%" months="2" />
+
+            <CalendarLegend xmlns="sap.ui.unified" id="legend1">
+                <items>
+                    <CalendarLegendItem text="Present" type="Type08" id="item3"/>
+                    <CalendarLegendItem text="Absent" type="Type12" id="item4"/>
+                    <CalendarLegendItem text="MisPunch" type="Type01" id="item5"/>
+                    <CalendarLegendItem text="Weekly Off" type="Type09" id="item6"/>
+                </items>
+            </CalendarLegend>
+
+            <Table id="table1" headerText="ITEMS" items="{Attendances>/Attendances}">
+                <columns>
+                    <Column id="column1">
+                        <Text text="Date" id="texta"/>
+                    </Column>
+                    <Column id="column2">
+                        <Text text="Day" id="textb"/>
+                    </Column>
+                    <Column id="column3">
+                        <Text text="Emp ID" id="textc"/>
+                    </Column>
+                    <Column id="column4">
+                        <Text text="Emp Name" id="textd"/> 
+                    </Column>
+                    <Column id="column5">
+                        <Text text="Shift Desc" id="texte"/>
+                    </Column>
+                    <Column id="column6">
+                        <Text text="Punch In Time" id="textf"/>
+                    </Column>
+                    <Column id="column7">
+                        <Text text="Punch Out Time" id="textg"/>
+                    </Column>
+                    <Column id="column8">
+                        <Text text="Attendance Status" id="texth"/>
+                    </Column>
+                </columns>
+
+                <items>
+                    <ColumnListItem type="Active">
+                        <cells>
+                            <Text text="{Attendances>Date}" />
+                            <Text text="{Attendances>Day}" />
+                            <Text text="{Attendances>Emp ID}" />
+                            <Text text="{Attendances>Emp Name}" />
+                            <Text text="{Attendances>Shift Desc}" />
+                            <Text text="{Attendances>Punch In Time}"/>
+                            <Text text="{Attendances>Punch Out Time}"/>
+                            <Text text="{Attendances>Total Hours Worked}"/>
+                            <Text text="{Attendances>Attendance Status}"/>
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </Page>
+</mvc:View>
